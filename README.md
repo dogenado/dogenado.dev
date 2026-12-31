@@ -1,6 +1,6 @@
 # dogenado.dev
 
-Static site for [dogenado.dev](https://dogenado.dev), served with GitHub Pages.
+Static site for [dogenado.dev](https://dogenado.dev), deployed automatically from this repository by Porkbun hosting whenever `main` is pushed.
 
 ## Layout
 
@@ -9,10 +9,8 @@ Static site for [dogenado.dev](https://dogenado.dev), served with GitHub Pages.
 - `assets/` — shared static files referenced by both pages:
   - `logo-transparent.png` — logo cutout used by the links page and the README generator
   - `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png` — site icons
-  - `site.webmanifest` — web app manifest (`scope: "/"`, icons relative to `assets/`)
+  - `manifest.json` — web app manifest (`scope: "/"`, icons relative to `assets/`); uses a `.json` extension so hosts serve it as `application/json`
 - `favicon.ico` — kept at the root as a fallback for clients that request `/favicon.ico` implicitly
-- `CNAME` — custom domain for GitHub Pages
-- `.nojekyll` — serve all files as static assets without Jekyll processing
 
 Both HTML pages link their icons and manifest explicitly, so only `favicon.ico` relies on the root convention.
 
@@ -23,7 +21,7 @@ Both HTML pages link their icons and manifest explicitly, so only `favicon.ico` 
 - `/apple-touch-icon.png` → `../assets/apple-touch-icon.png`
 - `/favicon-32x32.png` → `../assets/favicon-32x32.png`
 - `/favicon-16x16.png` → `../assets/favicon-16x16.png`
-- `/site.webmanifest` → `../assets/site.webmanifest`
+- `/site.webmanifest` → `../assets/manifest.json`
 - `url('logo-transparent.png')` → `url('../assets/logo-transparent.png')`
 
 The readme-gen repo itself keeps `logo-transparent.png` next to its `index.html` so it still works when served standalone.
