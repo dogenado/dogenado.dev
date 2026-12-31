@@ -479,13 +479,36 @@
             padding: 0.55rem 0.15rem 0.05rem;
         }
 
-        .id-name {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: clamp(0.8rem, 1.3vw, 0.98rem);
-            letter-spacing: 0.14em;
-            line-height: 1;
-            color: var(--text);
+        .id-binary {
+            display: block;
+            flex: 1 1 auto;
+            min-width: 0;
+            padding: 0.12rem 0 0.08rem;
+            overflow: hidden;
+            font-family: var(--font-mono);
+            font-size: clamp(0.56rem, 0.92vw, 0.66rem);
+            letter-spacing: 0.04em;
+            line-height: 1.2;
+            color: var(--cyan);
+            text-shadow: 0 0 8px rgba(44, 232, 245, 0.35);
+            -webkit-mask-image: linear-gradient(90deg, #000 0, #000 80%, transparent 100%);
+            mask-image: linear-gradient(90deg, #000 0, #000 80%, transparent 100%);
+        }
+
+        .id-binary-track {
+            display: inline-flex;
+            width: max-content;
+            animation: id-binary-scroll 10s linear infinite;
+            will-change: transform;
+        }
+
+        .id-binary-seq {
+            flex: 0 0 auto;
+        }
+
+        @keyframes id-binary-scroll {
+            from { transform: translate3d(0, 0, 0); }
+            to   { transform: translate3d(-50%, 0, 0); }
         }
 
         .id-bars {
@@ -1134,7 +1157,7 @@
                 transition-duration: 0.001ms !important;
             }
 
-            .bg-grid, .bg-sweep, .fx-grain, .id-scan, .glitch::before, .glitch::after {
+            .bg-grid, .bg-sweep, .fx-grain, .id-scan, .id-binary-track, .glitch::before, .glitch::after {
                 animation: none !important;
             }
 
@@ -1180,7 +1203,13 @@
                         <span class="id-scan" aria-hidden="true"></span>
                     </div>
                     <div class="id-foot" aria-hidden="true">
-                        <span class="id-name">DOGENADO</span>
+                        <!-- "dogenado" in 8-bit ASCII (D O G E N A D O), looped as a scrolling ticker -->
+                        <span class="id-binary">
+                            <span class="id-binary-track">
+                                <span class="id-binary-seq">01100100 01101111 01100111 01100101 01101110 01100001 01100100 01101111&nbsp;&nbsp;//&nbsp;&nbsp;</span>
+                                <span class="id-binary-seq" aria-hidden="true">01100100 01101111 01100111 01100101 01101110 01100001 01100100 01101111&nbsp;&nbsp;//&nbsp;&nbsp;</span>
+                            </span>
+                        </span>
                         <span class="id-bars"></span>
                     </div>
                 </div>
