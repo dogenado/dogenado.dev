@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dogenado - Links</title>
+    <meta name="description" content="Links for dogenado — Open Source Developer, Plastic Gunsmith and 3D Designer.">
+    <meta name="theme-color" content="#06080b">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #06080b;
+            --yellow: #fcee0a;
+            --cyan: #2ce8f5;
+            --red: #ff2a55;
+            --magenta: #ff2e88;
+            --text: #e8f3f6;
+            --muted: #93a7b2;
+            --line: rgba(44, 232, 245, 0.2);
+            --font-display: 'Rajdhani', 'Arial Narrow', 'Segoe UI', sans-serif;
+            --font-mono: 'Share Tech Mono', 'Courier New', monospace;
+            --hud-h: 40px;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-mono);
+            color: var(--text);
+            background: var(--bg);
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            padding-top: var(--hud-h);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--yellow);
+            color: var(--bg);
+        }
+
+        a { color: inherit; }
+        img { display: block; max-width: 100%; }
+
+        /* ============ BACKGROUND ============ */
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(1000px 640px at 14% 22%, rgba(44, 232, 245, 0.10), transparent 62%),
+                radial-gradient(820px 560px at 88% 80%, rgba(252, 238, 10, 0.05), transparent 62%),
+                linear-gradient(160deg, #05070a 0%, #090d13 46%, #06080b 100%);
+        }
+
+        .bg-logo {
+            position: absolute;
+            top: 47%;
+            left: 50%;
+            width: min(108vmin, 900px);
+            height: min(108vmin, 900px);
+            transform: translate(-50%, -50%);
+            background: url('logo-transparent.png') center / contain no-repeat;
+            opacity: 0.075;
+        }
+
+        .bg-grid {
+            position: absolute;
+            left: -30%;
+            right: -30%;
+            bottom: -2%;
+            height: 60vh;
+            opacity: 0.72;
+            background-image:
+                linear-gradient(rgba(44, 232, 245, 0.26) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(44, 232, 245, 0.22) 1px, transparent 1px);
+            background-size: 88px 52px;
+            transform: perspective(360px) rotateX(65deg);
+            transform-origin: 50% 100%;
+            -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 38%, transparent 82%);
+            mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 38%, transparent 82%);
+            animation: grid-scroll 5.5s linear infinite;
+        }
+
+        @keyframes grid-scroll {
+            from { background-position: 0 0, 0 0; }
+            to   { background-position: 0 52px, 0 0; }
+        }
+
+        .bg-sweep {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 26vh;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                rgba(44, 232, 245, 0.045) 42%,
+                rgba(44, 232, 245, 0.10) 50%,
+                rgba(44, 232, 245, 0.045) 58%,
+                transparent
+            );
+            animation: sweep 9s linear infinite;
+        }
+
+        @keyframes sweep {
+            from { transform: translateY(-30vh); }
+            to   { transform: translateY(112vh); }
+        }
+
+        .fx-scanlines {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            pointer-events: none;
+            opacity: 0.42;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.22) 0,
+                rgba(0, 0, 0, 0.22) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+        }
+
+        .fx-grain {
+            position: fixed;
+            inset: -100px;
+            z-index: 71;
+            pointer-events: none;
+            opacity: 0.07;
+            mix-blend-mode: overlay;
+            filter: grayscale(1) contrast(1.3);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+            animation: grain 0.9s steps(3) infinite;
+        }
+
+        @keyframes grain {
+            0%   { transform: translate3d(0, 0, 0); }
+            33%  { transform: translate3d(-40px, 30px, 0); }
+            66%  { transform: translate3d(35px, -25px, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+
+        .fx-vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 69;
+            pointer-events: none;
+            background: radial-gradient(ellipse 90% 85% at 50% 45%, transparent 55%, rgba(2, 3, 5, 0.62) 100%);
+        }
+
+        /* ============ HUD BAR ============ */
+        .hud {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--hud-h);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0 clamp(0.9rem, 3vw, 2.25rem);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            white-space: nowrap;
+            background: linear-gradient(180deg, rgba(6, 8, 11, 0.95), rgba(6, 8, 11, 0.72));
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(44, 232, 245, 0.14);
+        }
+
+        .hud-side {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+
+        .hud-dot {
+            flex: 0 0 auto;
+            width: 6px;
+            height: 6px;
+            background: #5dffb0;
+            box-shadow: 0 0 8px #5dffb0;
+            transform: rotate(45deg);
+            animation: pulse 2.4s ease-in-out infinite;
+        }
+
+        .hud .ok { color: #5dffb0; }
+        .hud .hud-sep { color: rgba(252, 238, 10, 0.75); }
+
+        .hud-center {
+            color: rgba(147, 167, 178, 0.8);
+        }
+
+        .hud-center b {
+            color: var(--yellow);
+            font-weight: 400;
+        }
+
+        .hud-clock {
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+            min-width: 8ch;
+            text-align: right;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        /* ============ LAYOUT ============ */
+        .shell {
+            position: relative;
+            z-index: 2;
+            flex: 1 0 auto;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(1.5rem, 4vh, 3rem) clamp(1rem, 4vw, 3rem) clamp(1.25rem, 3vh, 2.25rem);
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            gap: clamp(2rem, 4.5vw, 4.5rem);
+            align-items: center;
+            align-content: center;
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(1rem, 2vh, 1.35rem);
+            min-width: 0;
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: center;
+            gap: clamp(1rem, 2.2vw, 1.6rem);
+        }
+
+        .hero-intro {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.3rem 0.5rem;
+            margin-bottom: 0.6rem;
+            font-family: var(--font-mono);
+            font-size: clamp(0.62rem, 0.9vw, 0.72rem);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--cyan);
+        }
+
+        .eyebrow .slash { color: var(--yellow); }
+
+        .eyebrow-node {
+            padding: 0.22rem 0.42rem 0.16rem;
+            font-size: 0.85em;
+            letter-spacing: 0.14em;
+            color: var(--bg);
+            background: var(--cyan);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%);
+        }
+
+        .hero-name {
+            position: relative;
+            isolation: isolate;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(2.6rem, 4.35vw, 3.9rem);
+            line-height: 0.9;
+            letter-spacing: 0.035em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            white-space: nowrap;
+            text-shadow: 0 0 24px rgba(252, 238, 10, 0.2);
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .glitch::before {
+            z-index: -1;
+            color: var(--cyan);
+            animation: glitch-a 7s infinite steps(1) both;
+        }
+
+        .glitch::after {
+            z-index: -2;
+            color: var(--magenta);
+            animation: glitch-b 7s 0.35s infinite steps(1) both;
+        }
+
+        @keyframes glitch-a {
+            0%, 84%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0, 0); }
+            85% { clip-path: inset(8% 0 64% 0);  transform: translate(-7px, -1px); }
+            87% { clip-path: inset(46% 0 32% 0); transform: translate(6px, 1px); }
+            89% { clip-path: inset(74% 0 6% 0);  transform: translate(-5px, 0); }
+            91% { clip-path: inset(22% 0 58% 0); transform: translate(7px, -1px); }
+            93% { clip-path: inset(0 0 100% 0);  transform: translate(0, 0); }
+        }
+
+        @keyframes glitch-b {
+            0%, 84%, 100% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
+            86% { clip-path: inset(60% 0 18% 0); transform: translate(7px, 1px); }
+            88% { clip-path: inset(12% 0 70% 0); transform: translate(-6px, -1px); }
+            90% { clip-path: inset(36% 0 44% 0); transform: translate(5px, 1px); }
+            92% { clip-path: inset(80% 0 2% 0);  transform: translate(-7px, 0); }
+            94% { clip-path: inset(100% 0 0 0);  transform: translate(0, 0); }
+        }
+
+        /* --- ID card --- */
+        .id-card {
+            position: relative;
+            flex: 0 0 auto;
+            width: clamp(140px, 15vw, 196px);
+            padding: 9px;
+            background: linear-gradient(155deg, rgba(15, 22, 30, 0.96), rgba(7, 10, 14, 0.97));
+            border: 1px solid rgba(44, 232, 245, 0.32);
+            clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+            filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.55));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .id-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--yellow);
+            clip-path: polygon(0 0, 100% 0, 100% 100%);
+        }
+
+        .id-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.25rem;
+            padding: 0.1rem 0.15rem 0.5rem;
+            font-family: var(--font-mono);
+            font-size: clamp(0.5rem, 0.8vw, 0.58rem);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .id-tag { color: var(--yellow); }
+
+        .id-rec {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--red);
+        }
+
+        .id-rec i {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--red);
+            box-shadow: 0 0 8px var(--red);
+            animation: blink 1.8s steps(2, jump-none) infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.15; }
+        }
+
+        .id-photo {
+            position: relative;
+            aspect-ratio: 680 / 829;
+            overflow: hidden;
+            border: 1px solid rgba(44, 232, 245, 0.18);
+            background-color: #0d131a;
+            background-image:
+                radial-gradient(120% 85% at 50% 28%, rgba(44, 232, 245, 0.18), transparent 62%),
+                linear-gradient(rgba(44, 232, 245, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(44, 232, 245, 0.06) 1px, transparent 1px);
+            background-size: auto, 22px 22px, 22px 22px;
+        }
+
+        .id-photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent 2px,
+                rgba(0, 0, 0, 0.16) 2px,
+                rgba(0, 0, 0, 0.16) 3px
+            );
+        }
+
+        .id-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.45));
+            transition: filter 0.25s ease, transform 0.35s ease;
+        }
+
+        .id-scan {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            z-index: 1;
+            height: 22%;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                rgba(44, 232, 245, 0.2) 70%,
+                rgba(44, 232, 245, 0.45) 96%,
+                transparent
+            );
+            transform: translateY(-120%);
+            animation: id-scan 4.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes id-scan {
+            0% { transform: translateY(-120%); }
+            55%, 100% { transform: translateY(520%); }
+        }
+
+        .id-foot {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.55rem 0.15rem 0.05rem;
+        }
+
+        .id-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(0.8rem, 1.3vw, 0.98rem);
+            letter-spacing: 0.14em;
+            line-height: 1;
+            color: var(--text);
+        }
+
+        .id-bars {
+            flex: 0 0 auto;
+            width: 44px;
+            height: 13px;
+            opacity: 0.75;
+            color: var(--cyan);
+            background: repeating-linear-gradient(
+                90deg,
+                currentColor 0 1px,
+                transparent 1px 3px,
+                currentColor 3px 5px,
+                transparent 5px 6px,
+                currentColor 6px 7px,
+                transparent 7px 10px
+            );
+        }
+
+        @media (hover: hover) {
+            .id-card:hover {
+                transform: translateY(-4px) rotate(-0.6deg);
+                filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 16px rgba(44, 232, 245, 0.22));
+            }
+
+            .id-card:hover .id-photo img {
+                transform: scale(1.03);
+                filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.45))
+                    drop-shadow(4px 0 0 rgba(255, 46, 136, 0.55))
+                    drop-shadow(-4px 0 0 rgba(44, 232, 245, 0.55));
+            }
+        }
+
+        /* --- Roles --- */
+        .roles {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .roles li {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: clamp(0.82rem, 1.05vw, 0.95rem);
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            line-height: 1;
+            color: var(--text);
+            padding: 0.48rem 0.75rem 0.42rem 0.85rem;
+            border-left: 2px solid var(--cyan);
+            background: linear-gradient(100deg, rgba(44, 232, 245, 0.12), rgba(44, 232, 245, 0.04));
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+        }
+
+        /* --- Wallet --- */
+        .wallet {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.85rem 1rem;
+            padding: 0.95rem 1.05rem 0.95rem 1.15rem;
+        }
+
+        .wallet::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background: linear-gradient(115deg, rgba(252, 238, 10, 0.12), rgba(9, 13, 18, 0.95) 46%, rgba(8, 12, 16, 0.91));
+            border: 1px solid rgba(252, 238, 10, 0.42);
+            border-left: 3px solid var(--yellow);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+        }
+
+        .wallet::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, var(--yellow), #c8bc08);
+            clip-path: polygon(100% 0, 100% 100%, 0 100%);
+        }
+
+        .wallet:focus-within {
+            outline: 2px solid var(--yellow);
+            outline-offset: 4px;
+        }
+
+        .wallet-info {
+            flex: 1 1 12rem;
+            min-width: 0;
+        }
+
+        .wallet-head {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.3rem 0.75rem;
+            min-height: 1.2em;
+            margin-bottom: 0.45rem;
+        }
+
+        .wallet-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            white-space: nowrap;
+        }
+
+        .doge-mark {
+            display: inline-grid;
+            place-items: center;
+            width: 17px;
+            height: 17px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            line-height: 1;
+            color: var(--bg);
+            background: var(--yellow);
+            border-radius: 50%;
+        }
+
+        .wallet-msg {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--cyan);
+        }
+
+        .wallet-msg.is-err { color: var(--red); }
+
+        .wallet-address {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: clamp(0.76rem, 1.05vw, 0.95rem);
+            letter-spacing: 0.03em;
+            line-height: 1.35;
+            color: var(--yellow);
+            text-shadow: 0 0 14px rgba(252, 238, 10, 0.28);
+            overflow-wrap: anywhere;
+            user-select: all;
+        }
+
+        .copy-btn {
+            flex: 0 0 auto;
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            min-width: 112px;
+            padding: 0.62rem 0.9rem 0.56rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.14em;
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--bg);
+            background: var(--yellow);
+            border: 0;
+            cursor: pointer;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+            box-shadow: inset 0 0 0 1px transparent;
+            transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .copy-btn svg {
+            flex: 0 0 auto;
+            width: 15px;
+            height: 15px;
+        }
+
+        .copy-btn .icon-check { display: none; }
+
+        .copy-btn:hover {
+            color: var(--yellow);
+            background: #0a0e13;
+            box-shadow: inset 0 0 0 1px var(--yellow);
+        }
+
+        .copy-btn:active { transform: translateY(1px); }
+
+        .copy-btn:focus-visible {
+            outline: none;
+            color: var(--yellow);
+            background: #0a0e13;
+            box-shadow: inset 0 0 0 2px var(--yellow);
+        }
+
+        .copy-btn.is-copied,
+        .copy-btn.is-copied:hover,
+        .copy-btn.is-copied:focus-visible {
+            color: var(--bg);
+            background: var(--cyan);
+            box-shadow: inset 0 0 0 1px var(--cyan);
+        }
+
+        .copy-btn.is-copied .icon-copy { display: none; }
+        .copy-btn.is-copied .icon-check { display: block; }
+
+        .copy-btn.is-error,
+        .copy-btn.is-error:hover,
+        .copy-btn.is-error:focus-visible {
+            color: var(--bg);
+            background: var(--red);
+            box-shadow: inset 0 0 0 1px var(--red);
+        }
+
+        /* ============ LINKS ============ */
+        .links { min-width: 0; }
+
+        .links-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.35rem, 2vw, 1.65rem);
+            letter-spacing: 0.1em;
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        .section-title .slash { color: var(--yellow); }
+
+        .links-count {
+            padding-bottom: 0.15rem;
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .links-count b {
+            font-weight: 400;
+            color: var(--yellow);
+        }
+
+        .links-rule {
+            position: relative;
+            height: 1px;
+            margin-bottom: 1.05rem;
+            background: linear-gradient(90deg, rgba(44, 232, 245, 0.42), rgba(44, 232, 245, 0.08) 60%, transparent);
+        }
+
+        .links-rule::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: -2px;
+            width: 68px;
+            height: 5px;
+            background: repeating-linear-gradient(135deg, var(--yellow) 0 4px, transparent 4px 8px);
+        }
+
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .link-card {
+            --cut: 16px;
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            grid-template-columns: auto auto minmax(0, 1fr) auto;
+            align-items: center;
+            gap: clamp(0.65rem, 1vw, 0.95rem);
+            padding: 1rem clamp(0.95rem, 1.35vw, 1.15rem) 1rem clamp(0.85rem, 1.2vw, 1.05rem);
+            text-decoration: none;
+            color: inherit;
+            filter: drop-shadow(0 0 0 rgba(252, 238, 10, 0)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
+            transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.28s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .link-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -3;
+            background: linear-gradient(100deg, rgba(12, 18, 26, 0.96), rgba(7, 11, 16, 0.92));
+            border: 1px solid rgba(44, 232, 245, 0.2);
+            border-left: 2px solid rgba(44, 232, 245, 0.45);
+            clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+        }
+
+        .link-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            /* The sweep stays inside the card's clipped shape and slides in via background-position */
+            background: linear-gradient(90deg, rgba(252, 238, 10, 0.2) 0%, rgba(252, 238, 10, 0.07) 40%, transparent 72%);
+            background-size: 200% 100%;
+            background-position: 100% 0;
+            clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+            opacity: 0;
+            transition: opacity 0.28s ease, background-position 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        .card-fold {
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: -1;
+            width: var(--cut);
+            height: var(--cut);
+            background: rgba(44, 232, 245, 0.42);
+            clip-path: polygon(0 0, 100% 0, 100% 100%);
+            transition: background-color 0.25s ease;
+        }
+
+        .card-index {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            color: rgba(147, 167, 178, 0.8);
+            transition: color 0.25s ease;
+        }
+
+        .card-icon {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            color: var(--cyan);
+            background: rgba(44, 232, 245, 0.07);
+            box-shadow: inset 0 0 0 1px rgba(44, 232, 245, 0.32);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+            transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .card-main {
+            display: flex;
+            flex-direction: column;
+            gap: 0.28rem;
+            min-width: 0;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+            letter-spacing: 0.085em;
+            line-height: 1.05;
+            text-transform: uppercase;
+            color: var(--text);
+            transition: color 0.25s ease, text-shadow 0.25s ease;
+        }
+
+        .card-badge {
+            padding: 0.28rem 0.42rem 0.22rem;
+            font-family: var(--font-mono);
+            font-weight: 400;
+            font-size: 0.56rem;
+            letter-spacing: 0.16em;
+            line-height: 1;
+            color: var(--bg);
+            background: var(--yellow);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%);
+        }
+
+        .card-url {
+            font-family: var(--font-mono);
+            font-size: clamp(0.66rem, 0.86vw, 0.78rem);
+            letter-spacing: 0.02em;
+            line-height: 1.35;
+            color: var(--muted);
+            overflow-wrap: anywhere;
+            transition: color 0.25s ease;
+        }
+
+        .card-arrow {
+            display: grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            color: var(--muted);
+            transition: color 0.25s ease, transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        .card-arrow svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .link-card:hover,
+        .link-card:focus-visible {
+            transform: translateX(6px);
+            filter: drop-shadow(0 0 14px rgba(252, 238, 10, 0.22)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
+        }
+
+        .link-card:focus-visible {
+            outline: 2px solid var(--yellow);
+            outline-offset: 4px;
+        }
+
+        .link-card:active {
+            transform: translateX(6px) scale(0.992);
+        }
+
+        .link-card:hover::before,
+        .link-card:focus-visible::before {
+            border-color: rgba(252, 238, 10, 0.85);
+            border-left-color: var(--yellow);
+            background: linear-gradient(100deg, rgba(27, 26, 11, 0.96), rgba(8, 12, 17, 0.93));
+        }
+
+        .link-card:hover::after,
+        .link-card:focus-visible::after {
+            opacity: 1;
+            background-position: 0% 0;
+        }
+
+        .link-card:hover .card-fold,
+        .link-card:focus-visible .card-fold { background: var(--yellow); }
+
+        .link-card:hover .card-index,
+        .link-card:focus-visible .card-index { color: var(--yellow); }
+
+        .link-card:hover .card-icon,
+        .link-card:focus-visible .card-icon {
+            color: var(--bg);
+            background: var(--yellow);
+            box-shadow: inset 0 0 0 1px var(--yellow);
+        }
+
+        .link-card:hover .card-title,
+        .link-card:focus-visible .card-title {
+            color: var(--yellow);
+            text-shadow: 2px 0 0 rgba(255, 46, 136, 0.55), -2px 0 0 rgba(44, 232, 245, 0.55);
+        }
+
+        .link-card:hover .card-url,
+        .link-card:focus-visible .card-url { color: #c9d8de; }
+
+        .link-card:hover .card-arrow,
+        .link-card:focus-visible .card-arrow {
+            color: var(--yellow);
+            transform: translate(2px, -2px);
+        }
+
+        /* Featured card (own tool) is "selected" by default */
+        .link-card.featured::before {
+            border-color: rgba(252, 238, 10, 0.55);
+            border-left-color: var(--yellow);
+            background: linear-gradient(100deg, rgba(36, 33, 9, 0.95), rgba(9, 13, 18, 0.92) 58%);
+        }
+
+        .link-card.featured::after { opacity: 1; background-position: 0% 0; }
+        .link-card.featured .card-fold { background: var(--yellow); }
+        .link-card.featured .card-index { color: var(--yellow); }
+
+        .link-card.featured .card-icon {
+            color: var(--bg);
+            background: var(--yellow);
+            box-shadow: inset 0 0 0 1px var(--yellow);
+        }
+
+        .link-card.featured .card-title { color: var(--yellow); }
+        .link-card.featured .card-arrow { color: var(--yellow); }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.5rem clamp(1rem, 4vw, 3rem) 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.4rem 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(147, 167, 178, 0.88);
+        }
+
+        .footer .sep { color: var(--yellow); }
+
+        .footer b {
+            font-weight: 400;
+            color: var(--cyan);
+        }
+
+        /* ============ ENTRANCE ============ */
+        @keyframes rise {
+            from { opacity: 0; translate: 0 16px; }
+            to   { opacity: 1; translate: 0 0; }
+        }
+
+        .hero-top, .roles, .wallet, .links-head, .links-rule, .link-card, .footer {
+            animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        .hero-top  { animation-delay: 0.05s; }
+        .roles     { animation-delay: 0.16s; }
+        .wallet    { animation-delay: 0.26s; }
+        .links-head { animation-delay: 0.2s; }
+        .links-rule { animation-delay: 0.26s; }
+        .link-card { animation-delay: calc(0.3s + var(--i, 0) * 75ms); }
+        .footer    { animation-delay: 0.62s; }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 1180px) {
+            .hud-center { display: none; }
+        }
+
+        @media (max-width: 980px) {
+            .shell {
+                max-width: 700px;
+                grid-template-columns: minmax(0, 1fr);
+                gap: clamp(2rem, 5vw, 2.75rem);
+            }
+
+            .id-card { width: clamp(150px, 24vw, 186px); }
+            .hero-name { font-size: clamp(2.8rem, 7.4vw, 4.1rem); }
+            .eyebrow { font-size: 0.72rem; }
+            .roles li { font-size: 0.95rem; }
+            .wallet-address { font-size: clamp(0.85rem, 1.8vw, 0.95rem); }
+            .card-title { font-size: 1.22rem; }
+            .card-url { font-size: 0.8rem; }
+        }
+
+        @media (max-width: 620px) {
+            .hero {
+                align-items: center;
+                text-align: center;
+            }
+
+            .hero-top {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.15rem;
+                width: 100%;
+            }
+
+            .hero-intro { flex: 0 0 auto; width: 100%; }
+            .id-card { width: 170px; }
+            .eyebrow { justify-content: center; }
+            .hero-name { font-size: clamp(2.65rem, 12.5vw, 3.35rem); }
+            .roles { justify-content: center; }
+
+            .wallet {
+                width: 100%;
+                padding: 0.95rem 1rem 1rem;
+                text-align: left;
+            }
+
+            .wallet-info { flex-basis: 100%; }
+            .wallet-address { font-size: 0.86rem; }
+
+            .copy-btn {
+                flex: 1 1 100%;
+                margin-left: 0;
+                padding: 0.72rem 1rem 0.66rem;
+            }
+
+            .links-head { align-items: center; }
+            .section-title { font-size: 1.4rem; }
+
+            .link-card {
+                --cut: 14px;
+                gap: 0.75rem;
+                padding: 0.9rem 0.9rem 0.9rem 0.85rem;
+            }
+
+            .card-index { display: none; }
+            .card-icon { width: 40px; height: 40px; }
+            .card-icon svg { width: 19px; height: 19px; }
+            .card-title { font-size: 1.08rem; letter-spacing: 0.07em; }
+            .card-url { font-size: 0.76rem; }
+            .card-arrow { width: 22px; }
+
+            .footer {
+                justify-content: center;
+                text-align: center;
+                gap: 0.45rem;
+                padding-bottom: 1.1rem;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .hud-extra { display: none; }
+        }
+
+        @media (max-width: 400px) {
+            .roles li {
+                font-size: 0.78rem;
+                padding: 0.42rem 0.6rem 0.38rem 0.65rem;
+            }
+
+            .copy-btn { min-width: 104px; }
+            .card-title { font-size: 1.02rem; }
+            .card-url { font-size: 0.72rem; }
+            .links-count { font-size: 0.6rem; letter-spacing: 0.12em; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                animation-delay: 0s !important;
+                transition-duration: 0.001ms !important;
+            }
+
+            .bg-grid, .bg-sweep, .fx-grain, .id-scan, .glitch::before, .glitch::after {
+                animation: none !important;
+            }
+
+            .bg-sweep, .id-scan, .glitch::before, .glitch::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg" aria-hidden="true">
+        <div class="bg-logo"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-sweep"></div>
+    </div>
+    <div class="fx-vignette" aria-hidden="true"></div>
+    <div class="fx-scanlines" aria-hidden="true"></div>
+    <div class="fx-grain" aria-hidden="true"></div>
+
+    <header class="hud">
+        <div class="hud-side">
+            <span class="hud-dot" aria-hidden="true"></span>
+            <span>SYS://<span class="ok">ONLINE</span></span>
+            <span class="hud-extra"><span class="hud-sep">//</span> DOGENADO.DEV</span>
+        </div>
+        <div class="hud-center" aria-hidden="true">/// PERSONAL NET <b>//</b> NETRUNNER NODE <b>//</b> 2077</div>
+        <div class="hud-side">
+            <span class="hud-extra">LOCAL TIME <span class="hud-sep">//</span></span>
+            <span class="hud-clock" id="clock">00:00:00</span>
+        </div>
+    </header>
+
+    <main class="shell">
+        <section class="hero" aria-label="Introduction">
+            <div class="hero-top">
+                <div class="id-card">
+                    <div class="id-head" aria-hidden="true">
+                        <span class="id-tag">ID://2077-DEV</span>
+                        <span class="id-rec"><i></i>REC</span>
+                    </div>
+                    <div class="id-photo">
+                        <img src="logo-transparent.png" alt="Dogenado logo: a glitching dog wearing sunglasses" width="680" height="829" decoding="async" fetchpriority="high">
+                        <span class="id-scan" aria-hidden="true"></span>
+                    </div>
+                    <div class="id-foot" aria-hidden="true">
+                        <span class="id-name">DOGENADO</span>
+                        <span class="id-bars"></span>
+                    </div>
+                </div>
+
+                <div class="hero-intro">
+                    <p class="eyebrow">
+                        <span class="slash">//</span> PERSONAL NET ACCESS
+                        <span class="eyebrow-node">NODE_01</span>
+                    </p>
+                    <h1 class="hero-name glitch" data-text="DOGENADO">DOGENADO</h1>
+                </div>
+            </div>
+
+            <ul class="roles" aria-label="Roles">
+                <li>Open Source Developer</li>
+                <li>Plastic Gunsmith</li>
+                <li>3D Designer</li>
+            </ul>
+
+            <div class="wallet" role="group" aria-label="Donate Dogecoin">
+                <div class="wallet-info">
+                    <div class="wallet-head">
+                        <span class="wallet-label"><span class="doge-mark" aria-hidden="true">Ð</span>Donate Dogecoin</span>
+                        <span class="wallet-msg" id="copy-status" role="status" aria-live="polite"></span>
+                    </div>
+                    <code class="wallet-address" id="doge-address">DN9vviGst7Mb351BHTogVdxEJ8JMNapFZe</code>
+                </div>
+                <button class="copy-btn" type="button" data-copy="DN9vviGst7Mb351BHTogVdxEJ8JMNapFZe" aria-label="Copy Dogecoin donation address">
+                    <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11.5" rx="1"/><path d="M5 15.5V4h11"/></svg>
+                    <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.6l5 5 10-11.2"/></svg>
+                    <span class="copy-label">Copy</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="links" aria-labelledby="links-title">
+            <div class="links-head">
+                <h2 class="section-title" id="links-title"><span class="slash">//</span> NET LINKS</h2>
+                <span class="links-count"><b>[ 05 ]</b> CONNECTIONS</span>
+            </div>
+            <div class="links-rule" aria-hidden="true"></div>
+
+            <nav class="link-list" aria-label="My links">
+                <a href="https://x.com/dogenado_exe" target="_blank" rel="noopener noreferrer" class="link-card" style="--i: 0">
+                    <span class="card-fold" aria-hidden="true"></span>
+                    <span class="card-index" aria-hidden="true">01</span>
+                    <span class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg>
+                    </span>
+                    <span class="card-main">
+                        <h3 class="card-title">Twitter (X)</h3>
+                        <span class="card-url">https://x.com/dogenado_exe</span>
+                    </span>
+                    <span class="card-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg>
+                    </span>
+                </a>
+
+                <a href="https://odysee.com/@dogenado:9" target="_blank" rel="noopener noreferrer" class="link-card" style="--i: 1">
+                    <span class="card-fold" aria-hidden="true"></span>
+                    <span class="card-index" aria-hidden="true">02</span>
+                    <span class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M10.2 8.6l5.6 3.4-5.6 3.4z" fill="currentColor" stroke="none"/></svg>
+                    </span>
+                    <span class="card-main">
+                        <h3 class="card-title">Odysee</h3>
+                        <span class="card-url">https://odysee.com/@dogenado:9</span>
+                    </span>
+                    <span class="card-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg>
+                    </span>
+                </a>
+
+                <a href="https://www.instagram.com/dogenado.exe/" target="_blank" rel="noopener noreferrer" class="link-card" style="--i: 2">
+                    <span class="card-fold" aria-hidden="true"></span>
+                    <span class="card-index" aria-hidden="true">03</span>
+                    <span class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.6"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+                    </span>
+                    <span class="card-main">
+                        <h3 class="card-title">Instagram</h3>
+                        <span class="card-url">https://www.instagram.com/dogenado.exe/</span>
+                    </span>
+                    <span class="card-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg>
+                    </span>
+                </a>
+
+                <a href="https://www.youtube.com/@dogenado" target="_blank" rel="noopener noreferrer" class="link-card" style="--i: 3">
+                    <span class="card-fold" aria-hidden="true"></span>
+                    <span class="card-index" aria-hidden="true">04</span>
+                    <span class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="5.4" width="18.8" height="13.2" rx="3.6"/><path d="M10 9.2l5.5 2.8L10 14.8z" fill="currentColor" stroke="none"/></svg>
+                    </span>
+                    <span class="card-main">
+                        <h3 class="card-title">Youtube</h3>
+                        <span class="card-url">https://www.youtube.com/@dogenado</span>
+                    </span>
+                    <span class="card-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg>
+                    </span>
+                </a>
+
+                <a href="https://dogenado.dev/readme-gen/" target="_blank" rel="noopener noreferrer" class="link-card featured" style="--i: 4">
+                    <span class="card-fold" aria-hidden="true"></span>
+                    <span class="card-index" aria-hidden="true">05</span>
+                    <span class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4.6" width="18.4" height="14.8" rx="1.6"/><path d="M7 9.4l3 2.6-3 2.6M12.6 14.8H17"/></svg>
+                    </span>
+                    <span class="card-main">
+                        <h3 class="card-title">Readme Generator <span class="card-badge">DEV TOOL</span></h3>
+                        <span class="card-url">https://dogenado.dev/readme-gen/</span>
+                    </span>
+                    <span class="card-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg>
+                    </span>
+                </a>
+            </nav>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>&copy; <span id="year">2026</span> DOGENADO <span class="sep">//</span> END OF LINE</span>
+        <span>SYS.VER 2.0.77 <span class="sep">//</span> <b>ALL SYSTEMS NOMINAL</b></span>
+    </footer>
+
+    <script>
+        (function () {
+            // Live local clock in the HUD
+            var clock = document.getElementById('clock');
+            function tick() {
+                var d = new Date();
+                clock.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()]
+                    .map(function (n) { return String(n).padStart(2, '0'); })
+                    .join(':');
+            }
+            tick();
+            setInterval(tick, 1000);
+
+            // Current year in the footer
+            var year = document.getElementById('year');
+            if (year) year.textContent = new Date().getFullYear();
+
+            // Copy the Dogecoin address to the clipboard
+            var copyBtn = document.querySelector('.copy-btn');
+            var status = document.getElementById('copy-status');
+            var label = copyBtn.querySelector('.copy-label');
+            var resetTimer;
+
+            function copyText(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    return navigator.clipboard.writeText(text).then(
+                        function () { return true; },
+                        function () { return legacyCopy(text); }
+                    );
+                }
+                return Promise.resolve(legacyCopy(text));
+            }
+
+            function legacyCopy(text) {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-1000px';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                var ok = false;
+                try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+                ta.remove();
+                return ok;
+            }
+
+            copyBtn.addEventListener('click', function () {
+                copyText(copyBtn.dataset.copy).then(function (ok) {
+                    clearTimeout(resetTimer);
+                    copyBtn.classList.toggle('is-copied', ok);
+                    copyBtn.classList.toggle('is-error', !ok);
+                    label.textContent = ok ? 'Copied' : 'Failed';
+                    status.textContent = ok
+                        ? '// Copied to clipboard'
+                        : '// Copy failed — select the address manually';
+                    status.classList.toggle('is-err', !ok);
+
+                    resetTimer = setTimeout(function () {
+                        copyBtn.classList.remove('is-copied', 'is-error');
+                        label.textContent = 'Copy';
+                        status.textContent = '';
+                        status.classList.remove('is-err');
+                    }, 2600);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
