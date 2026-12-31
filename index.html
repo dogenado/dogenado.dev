@@ -17,6 +17,7 @@
         :root {
             --bg: #06080b;
             --yellow: #fcee0a;
+            --orange: #f7931a;
             --cyan: #2ce8f5;
             --red: #ff2a55;
             --magenta: #ff2e88;
@@ -630,7 +631,8 @@
             white-space: nowrap;
         }
 
-        .doge-mark {
+        .doge-mark,
+        .btc-mark {
             display: inline-grid;
             place-items: center;
             width: 17px;
@@ -642,6 +644,65 @@
             color: var(--bg);
             background: var(--yellow);
             border-radius: 50%;
+        }
+
+        .btc-mark {
+            background: var(--orange);
+        }
+
+        .wallet.btc::before {
+            background: linear-gradient(115deg, rgba(247, 147, 26, 0.12), rgba(9, 13, 18, 0.95) 46%, rgba(8, 12, 16, 0.91));
+            border-color: rgba(247, 147, 26, 0.42);
+            border-left-color: var(--orange);
+        }
+
+        .wallet.btc::after {
+            background: linear-gradient(135deg, var(--orange), #c46f08);
+        }
+
+        .wallet.btc:focus-within {
+            outline-color: var(--orange);
+        }
+
+        .wallet.btc .wallet-label,
+        .wallet.btc .wallet-address {
+            color: var(--orange);
+        }
+
+        .wallet.btc .wallet-address {
+            text-shadow: 0 0 14px rgba(247, 147, 26, 0.28);
+        }
+
+        .wallet.btc .copy-btn {
+            background: var(--orange);
+        }
+
+        .wallet.btc .copy-btn:hover {
+            color: var(--orange);
+            background: #0a0e13;
+            box-shadow: inset 0 0 0 1px var(--orange);
+        }
+
+        .wallet.btc .copy-btn:focus-visible {
+            color: var(--orange);
+            background: #0a0e13;
+            box-shadow: inset 0 0 0 2px var(--orange);
+        }
+
+        .wallet.btc .copy-btn.is-copied,
+        .wallet.btc .copy-btn.is-copied:hover,
+        .wallet.btc .copy-btn.is-copied:focus-visible {
+            color: var(--bg);
+            background: var(--cyan);
+            box-shadow: inset 0 0 0 1px var(--cyan);
+        }
+
+        .wallet.btc .copy-btn.is-error,
+        .wallet.btc .copy-btn.is-error:hover,
+        .wallet.btc .copy-btn.is-error:focus-visible {
+            color: var(--bg);
+            background: var(--red);
+            box-shadow: inset 0 0 0 1px var(--red);
         }
 
         .wallet-msg {
@@ -1049,6 +1110,7 @@
         .hero-top  { animation-delay: 0.05s; }
         .roles     { animation-delay: 0.16s; }
         .wallet    { animation-delay: 0.26s; }
+        .wallet.btc { animation-delay: 0.32s; }
         .links-head { animation-delay: 0.2s; }
         .links-rule { animation-delay: 0.26s; }
         .link-card { animation-delay: calc(0.3s + var(--i, 0) * 75ms); }
@@ -1243,6 +1305,21 @@
                     <span class="copy-label">Copy</span>
                 </button>
             </div>
+
+            <div class="wallet btc" role="group" aria-label="Donate Bitcoin">
+                <div class="wallet-info">
+                    <div class="wallet-head">
+                        <span class="wallet-label"><span class="btc-mark" aria-hidden="true">&#8383;</span>Donate Bitcoin</span>
+                        <span class="wallet-msg" id="copy-status-btc" role="status" aria-live="polite"></span>
+                    </div>
+                    <code class="wallet-address" id="btc-address">bc1q72fh5zrj8dz805j6uf8tpjj9f255r899kq2xwf</code>
+                </div>
+                <button class="copy-btn" type="button" data-copy="bc1q72fh5zrj8dz805j6uf8tpjj9f255r899kq2xwf" aria-label="Copy Bitcoin donation address">
+                    <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11.5" rx="1"/><path d="M5 15.5V4h11"/></svg>
+                    <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.6l5 5 10-11.2"/></svg>
+                    <span class="copy-label">Copy</span>
+                </button>
+            </div>
         </section>
 
         <section class="links" aria-labelledby="links-title">
@@ -1383,11 +1460,8 @@
             var year = document.getElementById('year');
             if (year) year.textContent = new Date().getFullYear();
 
-            // Copy the Dogecoin address to the clipboard
-            var copyBtn = document.querySelector('.copy-btn');
-            var status = document.getElementById('copy-status');
-            var label = copyBtn.querySelector('.copy-label');
-            var resetTimer;
+            // Copy a wallet address to the clipboard
+            var copyBtns = document.querySelectorAll('.copy-btn');
 
             function copyText(text) {
                 if (navigator.clipboard && window.isSecureContext) {
@@ -1414,23 +1488,30 @@
                 return ok;
             }
 
-            copyBtn.addEventListener('click', function () {
-                copyText(copyBtn.dataset.copy).then(function (ok) {
-                    clearTimeout(resetTimer);
-                    copyBtn.classList.toggle('is-copied', ok);
-                    copyBtn.classList.toggle('is-error', !ok);
-                    label.textContent = ok ? 'Copied' : 'Failed';
-                    status.textContent = ok
-                        ? '// Copied to clipboard'
-                        : '// Copy failed — select the address manually';
-                    status.classList.toggle('is-err', !ok);
+            copyBtns.forEach(function (copyBtn) {
+                var wallet = copyBtn.closest('.wallet');
+                var status = wallet.querySelector('.wallet-msg');
+                var label = copyBtn.querySelector('.copy-label');
+                var resetTimer;
 
-                    resetTimer = setTimeout(function () {
-                        copyBtn.classList.remove('is-copied', 'is-error');
-                        label.textContent = 'Copy';
-                        status.textContent = '';
-                        status.classList.remove('is-err');
-                    }, 2600);
+                copyBtn.addEventListener('click', function () {
+                    copyText(copyBtn.dataset.copy).then(function (ok) {
+                        clearTimeout(resetTimer);
+                        copyBtn.classList.toggle('is-copied', ok);
+                        copyBtn.classList.toggle('is-error', !ok);
+                        label.textContent = ok ? 'Copied' : 'Failed';
+                        status.textContent = ok
+                            ? '// Copied to clipboard'
+                            : '// Copy failed — select the address manually';
+                        status.classList.toggle('is-err', !ok);
+
+                        resetTimer = setTimeout(function () {
+                            copyBtn.classList.remove('is-copied', 'is-error');
+                            label.textContent = 'Copy';
+                            status.textContent = '';
+                            status.classList.remove('is-err');
+                        }, 2600);
+                    });
                 });
             });
         })();
